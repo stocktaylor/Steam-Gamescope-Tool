@@ -1,0 +1,426 @@
+// Declarative catalog of gamescope CLI flags (README §5).
+// Source of truth for the generated form — update this file, not Rust code,
+// when gamescope adds/renames/removes a flag. Checked against upstream
+// ValveSoftware/gamescope `main.cpp` option table as of the README plan.
+//
+// `--ready-fd`/`-R`, `--help`, and `--version` are intentionally omitted
+// (README §5: not something a user sets by hand / not gamescope behavior).
+[
+    // --- Window & Display ---
+    OptionSpec(
+        flag: "output-width", short: Some('W'), category: Window,
+        kind: Int(min: Some(1), max: None, unit: Some("px")),
+        label: "Output width", help: "Output display width.",
+    ),
+    OptionSpec(
+        flag: "output-height", short: Some('H'), category: Window,
+        kind: Int(min: Some(1), max: None, unit: Some("px")),
+        label: "Output height", help: "Output display height.",
+    ),
+    OptionSpec(
+        flag: "nested-width", short: Some('w'), category: Window,
+        kind: Int(min: Some(1), max: None, unit: Some("px")),
+        label: "Nested width", help: "Game display width.",
+    ),
+    OptionSpec(
+        flag: "nested-height", short: Some('h'), category: Window,
+        kind: Int(min: Some(1), max: None, unit: Some("px")),
+        label: "Nested height", help: "Game display height.",
+    ),
+    OptionSpec(
+        flag: "max-scale", short: Some('m'), category: Window,
+        kind: Float(min: Some(0.0), max: None, unit: None),
+        label: "Max scale", help: "Maximum scaling factor.",
+    ),
+    OptionSpec(
+        flag: "borderless", short: Some('b'), category: Window,
+        kind: Bool,
+        label: "Borderless", help: "Borderless window mode.",
+    ),
+    OptionSpec(
+        flag: "fullscreen", short: Some('f'), category: Window,
+        kind: Bool,
+        label: "Fullscreen", help: "Fullscreen window mode.",
+    ),
+    OptionSpec(
+        flag: "grab", short: Some('g'), category: Window,
+        kind: Bool,
+        label: "Grab keyboard", help: "Grab keyboard input.",
+    ),
+    OptionSpec(
+        flag: "force-grab-cursor", short: None, category: Window,
+        kind: Bool,
+        label: "Force grab cursor", help: "Force relative mouse mode.",
+    ),
+    OptionSpec(
+        flag: "display-index", short: None, category: Window,
+        kind: Int(min: Some(0), max: None, unit: None),
+        label: "Display index", help: "Specific display index for nested mode.",
+    ),
+    OptionSpec(
+        flag: "prefer-output", short: Some('O'), category: Window,
+        kind: Text,
+        label: "Preferred outputs", help: "Preferred display connectors list.",
+    ),
+    OptionSpec(
+        flag: "force-windows-fullscreen", short: None, category: Window,
+        kind: Bool,
+        label: "Force windows fullscreen", help: "Force windows to fill the nested display.",
+    ),
+    OptionSpec(
+        flag: "force-orientation", short: None, category: Window,
+        kind: Choice(variants: ["left", "right", "normal", "upsidedown"]),
+        label: "Force orientation", help: "Display rotation.",
+    ),
+    OptionSpec(
+        flag: "generate-drm-mode", short: None, category: Window,
+        kind: Choice(variants: ["cvt", "fixed"]),
+        label: "Generate DRM mode", help: "DRM mode generation strategy.",
+    ),
+    OptionSpec(
+        flag: "virtual-connector-strategy", short: None, category: Window,
+        kind: Text,
+        label: "Virtual connector strategy",
+        help: "Virtual connector creation method. Accepted values not yet confirmed — see README §9.",
+    ),
+
+    // --- Scaling & Filtering ---
+    OptionSpec(
+        flag: "scaler", short: Some('S'), category: Scaling,
+        kind: Choice(variants: ["auto", "integer", "fit", "fill", "stretch"]),
+        label: "Scaler", help: "Upscaler type.",
+    ),
+    OptionSpec(
+        flag: "filter", short: Some('F'), category: Scaling,
+        kind: Choice(variants: ["linear", "nearest", "fsr", "nis", "pixel"]),
+        label: "Filter", help: "Upscaler filter.",
+    ),
+    OptionSpec(
+        flag: "sharpness", short: None, category: Scaling,
+        kind: Int(min: Some(0), max: Some(20), unit: None),
+        label: "Sharpness", help: "Upscaler sharpness.",
+    ),
+    OptionSpec(
+        flag: "fsr-sharpness", short: None, category: Scaling,
+        kind: Int(min: Some(0), max: Some(20), unit: None),
+        label: "FSR sharpness", help: "FSR sharpness.",
+    ),
+
+    // --- Performance ---
+    OptionSpec(
+        flag: "nested-refresh", short: Some('r'), category: Performance,
+        kind: Int(min: Some(1), max: None, unit: Some("Hz")),
+        label: "Nested refresh rate", help: "Game refresh rate.",
+    ),
+    OptionSpec(
+        flag: "nested-unfocused-refresh", short: Some('o'), category: Performance,
+        kind: Int(min: Some(1), max: None, unit: Some("Hz")),
+        label: "Unfocused refresh rate", help: "Game refresh rate when unfocused.",
+    ),
+    OptionSpec(
+        flag: "framerate-limit", short: None, category: Performance,
+        kind: Int(min: Some(0), max: None, unit: Some("fps")),
+        label: "Framerate limit", help: "Frame rate divisor limit.",
+    ),
+    OptionSpec(
+        flag: "adaptive-sync", short: None, category: Performance,
+        kind: Bool,
+        label: "Adaptive sync", help: "Enable variable rate refresh.",
+    ),
+    OptionSpec(
+        flag: "immediate-flips", short: None, category: Performance,
+        kind: Bool,
+        label: "Immediate flips", help: "Enable tearing support.",
+    ),
+    OptionSpec(
+        flag: "rt", short: None, category: Performance,
+        kind: Bool,
+        label: "Realtime scheduling", help: "Enable realtime scheduling.",
+    ),
+    OptionSpec(
+        flag: "backend", short: None, category: Performance,
+        kind: Choice(variants: ["auto", "drm", "sdl", "openvr", "headless", "wayland"]),
+        label: "Backend", help: "Rendering backend.",
+    ),
+    OptionSpec(
+        flag: "allow-deferred-backend", short: None, category: Performance,
+        kind: Bool,
+        label: "Allow deferred backend", help: "Allow deferred backend initialization.",
+    ),
+    OptionSpec(
+        flag: "keep-alive", short: None, category: Performance,
+        kind: Bool,
+        label: "Keep alive", help: "Persist after the primary child process exits.",
+    ),
+
+    // --- HDR & Color ---
+    OptionSpec(
+        flag: "hdr-enabled", short: None, category: Hdr,
+        kind: Bool,
+        label: "HDR enabled", help: "Enable HDR output mode.",
+    ),
+    OptionSpec(
+        flag: "hdr-sdr-content-nits", short: None, category: Hdr,
+        kind: Int(min: Some(1), max: None, unit: Some("nits")),
+        label: "SDR content nits", help: "SDR content luminance (default 400).",
+    ),
+    OptionSpec(
+        flag: "hdr-itm-enabled", short: None, category: Hdr,
+        kind: Bool,
+        label: "Inverse tone mapping", help: "Enable SDR-to-HDR inverse tone mapping.",
+    ),
+    OptionSpec(
+        flag: "hdr-itm-sdr-nits", short: None, category: Hdr,
+        kind: Int(min: Some(1), max: Some(1000), unit: Some("nits")),
+        label: "ITM SDR nits", help: "ITM input luminance (default 100, max 1000).",
+    ),
+    OptionSpec(
+        flag: "hdr-itm-target-nits", short: None, category: Hdr,
+        kind: Int(min: Some(1), max: Some(10000), unit: Some("nits")),
+        label: "ITM target nits", help: "ITM target luminance (default 1000, max 10000).",
+    ),
+    OptionSpec(
+        flag: "disable-color-management", short: None, category: Hdr,
+        kind: Bool,
+        label: "Disable color management", help: "Disable color management.",
+    ),
+    OptionSpec(
+        flag: "sdr-gamut-wideness", short: None, category: Hdr,
+        kind: Float(min: Some(0.0), max: Some(1.0), unit: None),
+        label: "SDR gamut wideness", help: "SDR gamut width.",
+    ),
+    OptionSpec(
+        flag: "mura-map", short: None, category: Hdr,
+        kind: Path,
+        label: "Mura map", help: "Mura compensation map file path.",
+    ),
+
+    // --- Input & Cursor ---
+    OptionSpec(
+        flag: "mouse-sensitivity", short: Some('s'), category: Input,
+        kind: Float(min: None, max: None, unit: None),
+        label: "Mouse sensitivity", help: "Mouse movement multiplier.",
+    ),
+    OptionSpec(
+        flag: "cursor", short: None, category: Input,
+        kind: Path,
+        label: "Cursor image", help: "Default cursor image path.",
+    ),
+    OptionSpec(
+        flag: "cursor-hotspot", short: None, category: Input,
+        kind: Text,
+        label: "Cursor hotspot", help: "Cursor hotspot coordinates (x,y).",
+    ),
+    OptionSpec(
+        flag: "cursor-scale-height", short: None, category: Input,
+        kind: Int(min: Some(1), max: None, unit: Some("px")),
+        label: "Cursor scale height", help: "Base height for cursor scaling.",
+    ),
+    OptionSpec(
+        flag: "hide-cursor-delay", short: Some('C'), category: Input,
+        kind: Int(min: Some(0), max: None, unit: Some("ms")),
+        label: "Hide cursor delay", help: "Cursor hide delay in milliseconds.",
+    ),
+    OptionSpec(
+        flag: "default-touch-mode", short: None, category: Input,
+        kind: Choice(variants: ["0", "1", "2", "3", "4"]),
+        label: "Default touch mode",
+        help: "Touch interaction mode. Numeric-to-behavior mapping not yet confirmed — see README §9.",
+    ),
+    OptionSpec(
+        flag: "xwayland-force-touch-pointer-emulation", short: None, category: Input,
+        kind: Bool,
+        label: "Force touch pointer emulation", help: "Force touch-to-pointer conversion.",
+    ),
+
+    // --- Steam Integration & Overlay ---
+    OptionSpec(
+        flag: "steam", short: Some('e'), category: SteamIntegration,
+        kind: Bool,
+        label: "Steam integration", help: "Enable Steam integration.",
+    ),
+    OptionSpec(
+        flag: "mangoapp", short: None, category: SteamIntegration,
+        kind: Bool,
+        label: "Mangoapp overlay", help: "Launch with the built-in performance overlay.",
+    ),
+    OptionSpec(
+        flag: "expose-wayland", short: None, category: SteamIntegration,
+        kind: Bool,
+        label: "Expose Wayland", help: "Support Wayland clients via xdg-shell.",
+    ),
+
+    // --- VR (SteamVR overlay) ---
+    OptionSpec(
+        flag: "vr-overlay-key", short: None, category: Vr,
+        kind: Text,
+        label: "VR overlay key", help: "SteamVR overlay identifier.",
+    ),
+    OptionSpec(
+        flag: "vr-app-overlay-key", short: None, category: Vr,
+        kind: Text,
+        label: "VR app overlay key", help: "SteamVR child app overlay key.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-explicit-name", short: None, category: Vr,
+        kind: Text,
+        label: "VR overlay explicit name", help: "Force SteamVR overlay name.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-default-name", short: None, category: Vr,
+        kind: Text,
+        label: "VR overlay default name", help: "Fallback SteamVR overlay name.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-icon", short: None, category: Vr,
+        kind: Path,
+        label: "VR overlay icon", help: "SteamVR overlay icon file.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-show-immediately", short: None, category: Vr,
+        kind: Bool,
+        label: "Show VR overlay immediately", help: "Immediate focus for the VR overlay.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-enable-control-bar", short: None, category: Vr,
+        kind: Bool,
+        label: "Enable control bar", help: "Enable the SteamVR control bar.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-enable-control-bar-keyboard", short: None, category: Vr,
+        kind: Bool,
+        label: "Control bar keyboard button", help: "Enable the keyboard button on the control bar.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-enable-control-bar-close", short: None, category: Vr,
+        kind: Bool,
+        label: "Control bar close button", help: "Enable the close button on the control bar.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-enable-click-stabilization", short: None, category: Vr,
+        kind: Bool,
+        label: "Click stabilization", help: "Enable click stabilization.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-modal", short: None, category: Vr,
+        kind: Bool,
+        label: "Modal overlay", help: "Modal appearance for the VR overlay.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-physical-width", short: None, category: Vr,
+        kind: Float(min: Some(0.0), max: None, unit: Some("m")),
+        label: "Overlay physical width", help: "Physical VR overlay width in metres.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-physical-curvature", short: None, category: Vr,
+        kind: Float(min: None, max: None, unit: None),
+        label: "Overlay physical curvature", help: "VR overlay curvature value.",
+    ),
+    OptionSpec(
+        flag: "vr-overlay-physical-pre-curve-pitch", short: None, category: Vr,
+        kind: Float(min: None, max: None, unit: None),
+        label: "Overlay pre-curve pitch", help: "VR overlay pre-curve pitch.",
+    ),
+    OptionSpec(
+        flag: "vr-scroll-speed", short: None, category: Vr,
+        kind: Float(min: Some(0.0), max: None, unit: None),
+        label: "VR scroll speed", help: "Trackpad scroll speed (default 8.0).",
+    ),
+    OptionSpec(
+        flag: "vr-session-manager", short: None, category: Vr,
+        kind: Bool,
+        label: "VR session manager", help: "Enable VR session management.",
+    ),
+
+    // --- Advanced / Debug ---
+    OptionSpec(
+        flag: "prefer-vk-device", short: None, category: Advanced,
+        kind: Text,
+        label: "Preferred Vulkan device", help: "Vulkan device preference (vendor:device hex ID).",
+    ),
+    OptionSpec(
+        flag: "disable-layers", short: None, category: Advanced,
+        kind: Bool,
+        label: "Disable layers", help: "Disable hardware planes (libliftoff).",
+    ),
+    OptionSpec(
+        flag: "debug-layers", short: None, category: Advanced,
+        kind: Bool,
+        label: "Debug layers", help: "Debug libliftoff.",
+    ),
+    OptionSpec(
+        flag: "debug-focus", short: None, category: Advanced,
+        kind: Bool,
+        label: "Debug focus", help: "Debug XWM focus behavior.",
+    ),
+    OptionSpec(
+        flag: "synchronous-x11", short: None, category: Advanced,
+        kind: Bool,
+        label: "Synchronous X11", help: "Force synchronous X11 operation.",
+    ),
+    OptionSpec(
+        flag: "debug-hud", short: Some('v'), category: Advanced,
+        kind: Bool,
+        label: "Debug HUD", help: "Display the debug HUD overlay.",
+    ),
+    OptionSpec(
+        flag: "debug-events", short: None, category: Advanced,
+        kind: Bool,
+        label: "Debug events", help: "Debug X11 events.",
+    ),
+    OptionSpec(
+        flag: "force-composition", short: Some('c'), category: Advanced,
+        kind: Bool,
+        label: "Force composition", help: "Disable direct scan-out.",
+    ),
+    OptionSpec(
+        flag: "composite-debug", short: None, category: Advanced,
+        kind: Bool,
+        label: "Composite debug", help: "Draw frame markers for debugging.",
+    ),
+    OptionSpec(
+        flag: "disable-xres", short: Some('x'), category: Advanced,
+        kind: Bool,
+        label: "Disable XRes", help: "Disable XRes for PID lookup.",
+    ),
+    OptionSpec(
+        flag: "fade-out-duration", short: None, category: Advanced,
+        kind: Int(min: Some(0), max: None, unit: Some("ms")),
+        label: "Fade-out duration", help: "Fade-out animation duration.",
+    ),
+    OptionSpec(
+        flag: "hdr-debug-force-support", short: None, category: Advanced,
+        kind: Bool,
+        label: "Force HDR support", help: "Force HDR support declaration.",
+    ),
+    OptionSpec(
+        flag: "hdr-debug-force-output", short: None, category: Advanced,
+        kind: Bool,
+        label: "Force HDR10 PQ output", help: "Force HDR10 PQ output.",
+    ),
+    OptionSpec(
+        flag: "hdr-debug-heatmap", short: None, category: Advanced,
+        kind: Bool,
+        label: "HDR heatmap", help: "Display an HDR luminance heatmap.",
+    ),
+    OptionSpec(
+        flag: "reshade-effect", short: None, category: Advanced,
+        kind: Text,
+        label: "ReShade effect", help: "ReShade shader name.",
+    ),
+    OptionSpec(
+        flag: "reshade-technique-idx", short: None, category: Advanced,
+        kind: Int(min: Some(0), max: None, unit: None),
+        label: "ReShade technique index", help: "ReShade technique index.",
+    ),
+    OptionSpec(
+        flag: "xwayland-count", short: None, category: Advanced,
+        kind: Int(min: Some(1), max: None, unit: None),
+        label: "XWayland server count", help: "Number of XWayland servers.",
+    ),
+    OptionSpec(
+        flag: "stats-path", short: Some('T'), category: Advanced,
+        kind: Path,
+        label: "Stats path", help: "Statistics output path.",
+    ),
+]

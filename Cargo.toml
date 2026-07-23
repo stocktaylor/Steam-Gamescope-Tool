@@ -1,0 +1,30 @@
+[package]
+name = "steam-gamescope-tool"
+version = "0.1.0"
+edition = "2021"
+description = "Edit per-game gamescope launch options for Steam through a GUI form instead of hand-written flags"
+license = "GPL-3.0-only"
+publish = false
+
+# NOTE: version requirements below are starting points picked without network
+# access to crates.io in this session (see README §7). Before relying on this
+# lockfile, run `cargo update` (and `cargo add <crate>@latest` for anything
+# that looks stale) to pull current versions.
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+shlex = "1"
+serde = { version = "1", features = ["derive"] }
+ron = "0.8"
+anyhow = "1"
+thiserror = "1"
+directories = "5"
+
+[dev-dependencies]
+tempfile = "3"
+proptest = "1"
+
+[[bin]]
+name = "steam-gamescope-tool"
+path = "src/main.rs"
