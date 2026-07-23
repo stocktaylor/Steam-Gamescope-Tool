@@ -1,1 +1,5 @@
 target/
+
+# Scratch space for real Steam config samples used while debugging (README §8.4) —
+# these can contain personal file paths/usernames, never commit them.
+debug/
